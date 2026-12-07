@@ -204,8 +204,9 @@ export default class fibe extends fibeRest {
     }
 
     handleTrades (client: Client, message: Dict) {
-        const data = this.safeList (message, 'data', []);
-        const isSnapshot = this.safeBool (message, 'isSnapshot', false);
+        const entry = this.safeDict (message, 'data', {});
+        const data = this.safeList (entry, 'trades', []);
+        const isSnapshot = this.safeBool (entry, 'isSnapshot', false);
         let symbol = undefined;
         let parsed: Trade[] = [];
         if (this.isEmpty (data)) {

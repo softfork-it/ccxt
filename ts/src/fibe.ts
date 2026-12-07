@@ -327,6 +327,7 @@ export default class fibe extends Exchange {
         const amountPrecision = this.parseNumber (Precise.stringMul (this.safeString (market, 'lotSizeInBaseBaseUnits'), this.parsePrecision (this.numberToString (baseDecimals))));
         const pricePrecision = this.parseNumber (Precise.stringMul (this.safeString (market, 'tickSizeInQuoteBaseUnits'), this.parsePrecision (this.numberToString (quoteDecimals))));
         const contract = isPerp;
+        const minCost = isPerp ? '10' : '5';
         let linear = undefined;
         let inverse = undefined;
         let contractSize = undefined;
@@ -371,7 +372,7 @@ export default class fibe extends Exchange {
                 'leverage': { 'min': undefined, 'max': this.safeNumber (market, 'maxLeverage') },
                 'amount': { 'min': amountPrecision, 'max': undefined },
                 'price': { 'min': pricePrecision, 'max': undefined },
-                'cost': { 'min': undefined, 'max': undefined },
+                'cost': { 'min': this.parseNumber (minCost), 'max': undefined },
             },
             'created': undefined,
             'info': this.extend (market, {
@@ -2016,7 +2017,7 @@ export default class fibe extends Exchange {
     }
 
     fibeProgramId (): string {
-        return 'HDb42K3Xyj2swE9nk2qc3aVUyVNFRd4jEGmHQiovjhpG';
+        return 'BGAxpgS86j9z9iUYQtaTfAy6ADKXhzG2zuz5gABMnWV6';
     }
 
     solanaSystemProgramId (): string {
@@ -2453,14 +2454,6 @@ export default class fibe extends Exchange {
         return this.fibePda ([ this.solanaStringHex ('dex_authority_config') ]);
     }
 
-    fibeGetSpotDexConfigPda (): string {
-        return this.fibePda ([ this.solanaStringHex ('spot_dex_config') ]);
-    }
-
-    fibeGetPerpDexConfigPda (): string {
-        return this.fibePda ([ this.solanaStringHex ('perp_dex_config') ]);
-    }
-
     fibeEncodeReferralCodeHex (code: string): string {
         const codeHex = this.solanaStringHex (code);
         if ((codeHex.length === 0) || (codeHex.length > 64)) {
@@ -2473,35 +2466,23 @@ export default class fibe extends Exchange {
         return this.fibePda ([ this.solanaStringHex ('referrer_info'), this.fibeEncodeReferralCodeHex (code) ]);
     }
 
-    fibeGetPerpFeeRewardClaimPda (referrerInfo: any, mi: any): string {
-        return this.fibePda ([ this.solanaStringHex ('perp_fee_reward_claim'), this.solanaPubkeyHex (referrerInfo), this.solanaU64leHex (mi) ]);
-    }
-
-    async fibeGetReferralAccounts (owner: any, market: Dict, tokenProgramQuote: any = undefined, rpcUrl: any = undefined, commitment: any = undefined): Promise<Dict> {
+    async fibeGetReferralAccounts (owner: any, market: Dict): Promise<Dict> {
         const response = await this.publicGetReferralState ({ 'owner': owner });
         const referredBy = this.safeDict (response, 'referredBy');
         if (referredBy === undefined) {
             return {};
         }
         const code = this.safeString (referredBy, 'code');
-        const referrer = this.safeString (referredBy, 'referrer');
-        if ((code === undefined) || (referrer === undefined)) {
-            throw new ExchangeError (this.id + ' referral state is missing the referral code or referrer');
+        if (code === undefined) {
+            throw new ExchangeError (this.id + ' referral state is missing the referral code');
         }
         const referrerInfo = this.fibeGetReferrerInfoPda (code);
-        if (this.safeString (market, 'mt') === 'P') {
-            return {
-                'referrerInfo': referrerInfo,
-                'referralFeeAccount': this.fibeGetPerpFeeRewardClaimPda (referrerInfo, this.safeString (market, 'mi')),
-            };
-        }
-        const quoteMint = this.safeString (market, 'quoteMint');
-        const referralFeeAccount = this.solanaGetAssociatedTokenAddress (quoteMint, referrer, tokenProgramQuote);
-        const createFeeAccountIx = await this.solanaCreateAssociatedTokenAccountIfNeeded (rpcUrl, owner, referrer, quoteMint, tokenProgramQuote, commitment);
+        const marketSeed = (this.safeString (market, 'mt') === 'S') ? 'spot' : 'perp';
+        const marketIndex = this.safeString (market, 'mi');
+        const referralFeeAccount = this.fibePda ([ this.solanaStringHex (marketSeed), this.solanaStringHex ('fee_reward_claim'), this.solanaPubkeyHex (referrerInfo), this.solanaU64leHex (marketIndex) ]);
         return {
             'referrerInfo': referrerInfo,
             'referralFeeAccount': referralFeeAccount,
-            'createFeeAccountIx': createFeeAccountIx,
         };
     }
 
@@ -2549,10 +2530,6 @@ export default class fibe extends Exchange {
         return this.fibePda ([ this.solanaStringHex ('perp_control_params'), this.solanaU16leHex (quoteTokenIndex) ]);
     }
 
-    fibeGetMarginTableRegistryPda (quoteTokenIndex: any): string {
-        return this.fibePda ([ this.solanaStringHex ('margin_table'), this.solanaU16leHex (quoteTokenIndex) ]);
-    }
-
     fibeGetHfmmMarginAccountsPda (quoteTokenIndex: any): string {
         return this.fibePda ([ this.solanaStringHex ('hfmm_margin_accounts'), this.solanaU16leHex (quoteTokenIndex) ]);
     }
@@ -2564,11 +2541,11 @@ export default class fibe extends Exchange {
     }
 
     fibeMaxTick (): number {
-        return 2457600;
+        return 4915200;
     }
 
     fibeTickSizeInArray (): number {
-        return 150;
+        return 300;
     }
 
     solanaReadU64FromHex (hex: string, offset: number): string {
@@ -2888,6 +2865,7 @@ export default class fibe extends Exchange {
         data += this.solanaU64leHex (input['sizeInBase']);
         data += this.solanaU8Hex (this.fibeTimeInForceIndex (input['timeInForce']));
         data += this.solanaOptionU16Hex (undefined);
+        data += this.solanaU8Hex (0); // no transaction deadline
         data += this.solanaU8Hex (input['matchingCount']);
         const referrerInfo = this.safeString (input, 'referrerInfo', this.fibeProgramId ());
         const referralFeeAccount = this.safeString (input, 'referralFeeAccount');
@@ -2897,7 +2875,6 @@ export default class fibe extends Exchange {
             this.solanaAccount (this.solanaSystemProgramId ()),
             this.solanaAccount (input['owner'], true, true),
             this.solanaAccount (this.fibeGetDexConfigPda ()),
-            this.solanaAccount (this.fibeGetSpotDexConfigPda ()),
             this.solanaAccount (input['owner'], false, true),
             this.solanaAccount (input['ownerState'], true),
             this.solanaAccount (input['market'], true),
@@ -2910,12 +2887,12 @@ export default class fibe extends Exchange {
             this.solanaAccount (input['tokenMintQuote']),
             this.solanaAccount (input['tokenProgramBase']),
             this.solanaAccount (input['tokenProgramQuote']),
+            this.solanaAccount (input['hfmmRegistry'], true),
             this.solanaAccount (referrerInfo),
             this.solanaAccount (referralFeeAccountAddress, referralFeeAccount !== undefined),
             this.solanaAccount (this.fibeProgramId ()),
             this.solanaAccount (this.fibeProgramId ()),
             this.solanaAccount (this.fibeProgramId ()),
-            this.solanaAccount (input['hfmmRegistry'], true),
         ];
         const tickArrays = this.safeList (input, 'tickArrays', []);
         for (let i = 0; i < tickArrays.length; i++) {
@@ -2931,11 +2908,11 @@ export default class fibe extends Exchange {
     fibeSpotCloseRestingOrderIx (input: Dict): Dict {
         let data = this.solanaBytesHex ([ 97, 0, 0, 0, 0, 0, 0, 0 ]);
         data += this.solanaU8Hex (input['subAccountIndex']);
+        data += this.solanaU8Hex (255); // no delegate index
         data += this.fibeOrderReferenceHex (input['orderId'], input['isClientOrderId']);
         const accounts = [
             this.solanaAccount (this.fibeProgramId ()),
             this.solanaAccount (this.fibeGetDexConfigPda ()),
-            this.solanaAccount (this.fibeGetSpotDexConfigPda ()),
             this.solanaAccount (input['owner'], false, true),
             this.solanaAccount (input['ownerState'], true),
             this.solanaAccount (input['market'], true),
@@ -2965,6 +2942,7 @@ export default class fibe extends Exchange {
         const reduceOnly = this.safeBool (input, 'reduceOnly', false) ? 1 : 0;
         let data = this.solanaBytesHex ([ 176, 0, 0, 0, 0, 0, 0, 0 ]);
         data += this.solanaU8Hex (input['subAccountIndex']);
+        data += this.solanaU8Hex (255); // no delegate index
         data += this.solanaU32leHex (input['priceInTicks']);
         data += this.solanaOptionU64Hex (input['clientOrderId']);
         data += this.solanaU8Hex (this.fibeSideIndex (input['side']));
@@ -2974,7 +2952,8 @@ export default class fibe extends Exchange {
         data += this.solanaU8Hex (isCrossMargin);
         data += this.solanaOptionU8Hex (input['initialLeverage']);
         data += this.solanaOptionU16Hex (undefined);
-        data += this.solanaU64leHex (0);
+        // No wallet auto-deposit, take-profit, stop-loss, deadline, or lending accounts.
+        data += this.solanaBytesHex ([ 0, 0, 0, 0, 0 ]);
         data += this.solanaU8Hex (input['matchingCount']);
         const referrerInfo = this.safeString (input, 'referrerInfo', this.fibeProgramId ());
         const referralFeeAccount = this.safeString (input, 'referralFeeAccount');
@@ -2983,7 +2962,6 @@ export default class fibe extends Exchange {
             this.solanaAccount (this.fibeProgramId ()),
             this.solanaAccount (this.solanaSystemProgramId ()),
             this.solanaAccount (this.fibeGetDexConfigPda ()),
-            this.solanaAccount (this.fibeGetPerpDexConfigPda ()),
             this.solanaAccount (input['owner'], true, true),
             this.solanaAccount (input['owner'], false, true),
             this.solanaAccount (input['ownerState'], true),
@@ -2991,7 +2969,6 @@ export default class fibe extends Exchange {
             this.solanaAccount (input['orderSlots'], true),
             this.solanaAccount (input['market'], true),
             this.solanaAccount (input['perpControlParams']),
-            this.solanaAccount (input['marginTables']),
             this.solanaAccount (input['hfmmMarginAccounts']),
             this.solanaAccount (input['hfmmRegistry'], true),
             this.solanaAccount (this.fibeProgramId ()),
@@ -3018,21 +2995,19 @@ export default class fibe extends Exchange {
     fibePerpCloseRestingOrderIx (input: Dict): Dict {
         let data = this.solanaBytesHex ([ 177, 0, 0, 0, 0, 0, 0, 0 ]);
         data += this.solanaU8Hex (input['subAccountIndex']);
+        data += this.solanaU8Hex (255); // no delegate index
         data += this.fibeOrderReferenceHex (input['orderId'], input['isClientOrderId']);
-        data += this.solanaU8Hex (0); // no tick-event location hint
         const accounts = [
             this.solanaAccount (this.fibeProgramId ()),
             this.solanaAccount (this.solanaSystemProgramId ()),
             this.solanaAccount (input['owner'], true, true),
             this.solanaAccount (this.fibeGetDexConfigPda ()),
-            this.solanaAccount (this.fibeGetPerpDexConfigPda ()),
             this.solanaAccount (input['owner'], false, true),
             this.solanaAccount (input['ownerState'], true),
             this.solanaAccount (input['ownerMarginAccount'], true),
             this.solanaAccount (input['orderSlots'], true),
             this.solanaAccount (input['market'], true),
             this.solanaAccount (input['perpControlParams']),
-            this.solanaAccount (input['marginTables']),
         ];
         const tickArrays = this.safeList (input, 'tickArrays', []);
         for (let i = 0; i < tickArrays.length; i++) {
@@ -3220,6 +3195,7 @@ export default class fibe extends Exchange {
         if (createSubAccount) {
             ixs.push (this.fibeCreateSubAccountIx (owner, orderSubAccountIndex));
         }
+        const referralAccounts = await this.fibeGetReferralAccounts (owner, market);
         if (mt === 'S') {
             const tokenProgramQuote = await this.solanaGetTokenProgram (rpcUrl, this.safeString (market, 'quoteMint'), this.safeString (market, 'tokenProgramQuote'), commitment);
             const tokenProgramBase = await this.solanaGetTokenProgram (rpcUrl, this.safeString (market, 'baseMint'), this.safeString (market, 'tokenProgramBase'), commitment);
@@ -3252,11 +3228,6 @@ export default class fibe extends Exchange {
             if (outputAtaIx !== undefined) {
                 ixs.push (outputAtaIx);
             }
-            const referralAccounts = await this.fibeGetReferralAccounts (owner, market, tokenProgramQuote, rpcUrl, commitment);
-            const createReferralFeeAccountIx = this.safeDict (referralAccounts, 'createFeeAccountIx');
-            if (createReferralFeeAccountIx !== undefined) {
-                ixs.push (createReferralFeeAccountIx);
-            }
             ixs.push (this.fibeSpotPlaceOrderIx ({
                 'owner': owner,
                 'ownerState': this.fibeGetUserStatePda (owner),
@@ -3285,10 +3256,6 @@ export default class fibe extends Exchange {
         } else {
             const isCrossMargin = (marginMode === 'cross');
             const quoteTokenIndex = this.safeInteger (market, 'quoteTokenIndex');
-            let referralAccounts: Dict = {};
-            if (subAccountIndex === 0) {
-                referralAccounts = await this.fibeGetReferralAccounts (owner, market);
-            }
             ixs.push (this.fibePerpPlaceOrderIx ({
                 'owner': owner,
                 'ownerState': this.fibeGetUserStatePda (owner),
@@ -3296,7 +3263,6 @@ export default class fibe extends Exchange {
                 'orderSlots': orderSlots,
                 'market': this.safeString (market, 'marketPubkey'),
                 'perpControlParams': this.fibeGetPerpControlParamsPda (quoteTokenIndex),
-                'marginTables': this.fibeGetMarginTableRegistryPda (quoteTokenIndex),
                 'hfmmMarginAccounts': this.fibeGetHfmmMarginAccountsPda (quoteTokenIndex),
                 'hfmmRegistry': this.fibeGetHfmmRegistryPda ('P', mi),
                 'referrerInfo': this.safeString (referralAccounts, 'referrerInfo'),
@@ -3373,7 +3339,6 @@ export default class fibe extends Exchange {
                 'ownerMarginAccount': this.fibeGetUserMarginAccountPda (owner, subAccountIndex, quoteTokenIndex),
                 'orderSlots': orderSlots,
                 'perpControlParams': this.fibeGetPerpControlParamsPda (quoteTokenIndex),
-                'marginTables': this.fibeGetMarginTableRegistryPda (quoteTokenIndex),
                 'orderId': orderId,
                 'isClientOrderId': isClientOrderId,
                 'subAccountIndex': subAccountIndex,

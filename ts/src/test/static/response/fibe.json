@@ -92,7 +92,7 @@
                                 "max": null
                             },
                             "cost": {
-                                "min": null,
+                                "min": 5,
                                 "max": null
                             }
                         },
@@ -167,7 +167,7 @@
                                 "max": null
                             },
                             "cost": {
-                                "min": null,
+                                "min": 10,
                                 "max": null
                             }
                         },
@@ -1656,26 +1656,26 @@
                 ],
                 "httpResponseByUrl": {
                     "account-id": { "accountId": "42" },
-                    "tick-array": { "asks": [{ "start_tick": 17850, "size": "2000" }], "bids": [] },
+                    "tick-array": { "asks": [{ "start_tick": 17700, "size": "2000" }], "bids": [] },
                     "order-slots": { "orderSlots": [] },
                     "referral-state": {},
                     "rpc.fixture": { "result": "rpc-signature" }
                 },
                 "parsedResponse": {
                     "signature": "rpc-signature",
-                    "transaction": "AcqDXA/zABhW/4lAMjZztzVtZEM944QCfFciub1+HpFCyzSoCb1MzNRLTmlvycnjbCcxQP7CYOoZY5xd5esYyQOAAQAIFgjN4sGT6y/WUtXMzrg0fkskbfL2z0Et9QbDxRoUuZf3BkVXx0X37BrXNfHLR+fJDKgh/sClznrQX7EZ7C0LGmwctrAsFyf+s6P1bdlADrnibbSdYK7+SCJffmLclCMjFEAgPOCcScBUVkp+7GDmpgI+F5Hj1AGmzrcKQGq6cgBkQfyY4KFjX72VGpoUdiQEUm946WVqKKdwsQrCLHv8UtBHoD3Zo43EWfjv15Kh310t92R6qlH6frA6uBg2syx4w1l2PDpKUou10keNoRaduI5sKIr8sFsrWgVtzttViV8ynCp2t/B0kg0RNDKDttBKUC5WQy/ymXyAH8y52sre4GektE+by2HtD3Qwehxg2zF81IH8iQfqkX5m15cskSBQJ6ms/qgHPfBFxCsBhNHwzvgyjkDvJYS3dODKC8Df51MIrS/3zwXERUNnjY1BFEzONGyWnIVFeBxl3jejTCQdiHmu2NnQZHwzIDj2Ly9/ZMlHkqekZE3n29H3SDOsE98nkrnBr4fYsbQlnuQ4c8NIhXZnajDdNlK1Mikj9hAbavvI70ucvvSX1FQQAC1vnVAEFvVfJ33xzxXUUKeZwDLdX0cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpDy/xvdaKH9E+nz+GIiPtwYrLoTY0ShUHJDNmQYgyiloxh7QuDCN6tZGbNPm6GmxIyB6y0qUls/Y567J/7ufzGYyXJY9OJInxuz0QKRSODYMLWhOZ2v8QhASOe9jb6fhZo3y+7VhNj3PfdG1axJQ8MuDC7htIOHyfB9HjrwNH5UnGTw5UytIRaGytEtMgQM1yHQnHteUuX6M0MSGAnYnigPD0dp/4aCcpC9T6a5iuLUAO7fBaciAzzXhIs1GjXze1hazJ6PkzXq0CvYXtyZe1hXmHOboEA58bP9pfxmW0lBYDEgYADQAUDg8BABIGAAkAEA4PAQAVHBUOABETAAwEAQkNCwMQFA8PFRUVFRUHBgUICgIiYAAAAAAAAAAA6EUAAAEVzVsHAAAAAADQBwAAAAAAAAAABQA=",
+                    "transaction": "Aa0/vJj1Y//3GJZt7O0czyfEV+EL4+ya/eDcKdiBs/IK6AU1+Z7DWIBxkDP5wb6T1pnzFLLBGNvWcCXP0zCw9A+AAQAHFQjN4sGT6y/WUtXMzrg0fkskbfL2z0Et9QbDxRoUuZf3EzeF8p0PZ08JP/8lE0QTL+Kc9JY/IhDmjjLB1n2G9108e1SqqzHnSB+SWmddO7y2KeYCgDWe0mrOJtVr3LKyfj0JsXyj60KO8kfbrkG2c1RYeU3hZBRdVC6xyosd+m2JQfyY4KFjX72VGpoUdiQEUm946WVqKKdwsQrCLHv8UtBwhXlQSwWyVtCAQzMq+Ms1xPOhySdYrVmd4iXVd320s6auiZnn05rwWICcgHrS9GwMKW5+MisolJBQy+Zmx0m4qaz+qAc98EXEKwGE0fDO+DKOQO8lhLd04MoLwN/nUwi/c97zSw3+H356HOX0dkagbLPBo3Obz1shsbV0PWsOJ9ZTn8uOMjKsAM6P5HH4SrTVDwDF+SkzyVv0Kdv80yt53Yqrb5jYdpY8eR20WK2mDv6EhMPjLKAKO/cU44Rue4HvS5y+9JfUVBAALW+dUAQW9V8nffHPFdRQp5nAMt1fR/AVZjYbGJt+rAst7sGA+pDid7ICYq1lNHPnT6a9Vxdi9bsu3RpjpUMTxgon/4m0wgDWPBKPvjZcAkGyoQrBH6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpDy/xvdaKH9E+nz+GIiPtwYrLoTY0ShUHJDNmQYgyilpYN43cRKYg6zWrn4YduH2SQBNY1AQkHfR9IoxMDFBmmYyXJY9OJInxuz0QKRSODYMLWhOZ2v8QhASOe9jb6fhZmHfYkfURy4HOB/67EGgh6AFIn7b/MbqO+S5GoKFXAbnGTw5UytIRaGytEtMgQM1yHQnHteUuX6M0MSGAnYnigIWsyej5M16tAr2F7cmXtYV5hzm6BAOfGz/aX8ZltJQWAxIGAAsAFA4PAQASBgAHABAODwEAExsTDgARAA0EAwcLAQgQFA8PDBMTExMTCQoFBgIjYAAAAAAAAAAA6EUAAAEVzVsHAAAAAADQBwAAAAAAAAAAAAUA",
                     "blockhash": "9zp3GFAJpCL3LkizPusx3BFrxdnK47hYmZCypWvkKUT7",
                     "lastValidBlockHeight": null,
                     "sendOptions": { "encoding": "base64", "preflightCommitment": "confirmed" },
                     "accountId": "42",
-                    "orderSlots": "RUmrfi6Fo16WjyGueNiprfHPtZzcPtqUi11tRHAYVW3",
+                    "orderSlots": "57GSf9XdgupcjfhrcTAWeF1VTg9bo6gMhFJDB6WR1fZJ",
                     "priceInTicks": "17896",
                     "tickArrays": [
-                        "72DrUPHyPBSvsuBfGoPs6wo19vj82BT9TQTRGHaHrnmX",
-                        "5pbfa9chXfpEPLwhCK7pMMeqJhn4osrjBwkJFTpxJrNe",
-                        "C5wLAN5okH6E4VAz9vubjn7w78FaBrCf2UB5JM5BaJzJ",
-                        "Cf3xP99AZ6d7dawg3VYuTHMfGfGPCcPKNf4QDmYaLKaG",
-                        "2w5zBWgqy82kLUMM6hAwD83UWhuJmnuA93SuR1fQD9uV"
+                        "FReCtaSfmgjaQR9Jcqrzw2JdjRKdhY5tv4k7rwWwUY7A",
+                        "FuojzxMcJ37N3CdnFUL2xXMLBgYRtjNVBcpoB3u3gL88",
+                        "8aEi1mtazJpFgN6KD3EgRroDaW8UJ5qDyubo2EexeC1G",
+                        "CDf3JVVTA5tQ59P4GYEmQ6HtTdmxReQKHiJEZVM1RTSf",
+                        "556Y6jfxcRrwuLvqTHEPb6pEHKB5RYRfbaQxALLHRAV3"
                     ],
                     "matchingCount": 5
                 }
@@ -1717,25 +1717,26 @@
                 ],
                 "httpResponseByUrl": {
                     "account-id": { "accountId": "42" },
-                    "tick-array": { "bids": [{ "start_tick": 17850, "size": "3000" }], "asks": [] },
+                    "tick-array": { "bids": [{ "start_tick": 17700, "size": "3000" }], "asks": [] },
                     "order-slots": { "orderSlots": [] },
+                    "referral-state": { "referredBy": { "code": "fixture" } },
                     "rpc.fixture": { "result": "rpc-signature" }
                 },
                 "parsedResponse": {
                     "signature": "rpc-signature",
-                    "transaction": "AaGow1gL/YlWGvEQRGfnrm2/HPKi9VDThbtYzBiLQNp3AdcFw5hgffu5Nzki+0SRCSLq3pZ2nhqk3OyxtqzkBQiAAQAHEgjN4sGT6y/WUtXMzrg0fkskbfL2z0Et9QbDxRoUuZf3JHCQ1cC6jBs7FKt2QKB6hOqmFhric19fdkk/VCjzTyGYcNLWg7mSHfTCNU8clXKfuG+WhoWPUot1W+SpuHQpjqbKd4qEbdp0/jSCUy7qnRefh26TQXFQLYbSGWZmJBDAucGvh9ixtCWe5Dhzw0iFdmdqMN02UrUyKSP2EBtq+8jCgRsY8Ura67Wtf3/8/OYpVE5By33qbFHipG4L7pwQtsVldDOYeBy30+XBKL+FtgVb0nsKImqfvePveUgocSPkymcEZqUfUWrykcgKgKOJz5waxiHUG0wbvyNtBrNHgFrPuO0XhNvVSoHupAAx8sIn++hyBBd50dnvwz3SE8+BEevtKIf7DxJRWIdNdSqo/FGd8/hznBnCgb0t7twdrvT98QEUXjP0guYFrCy7xr9jKZS44Ezpc7exfAS8zTsM2uIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADGHtC4MI3q1kZs0+boabEjIHrLSpSWz9jnrsn/u5/MZMj+qSRpc98EhPjNepwVBhRCBloEz/nydgCpTG+Ay4Pi4ChksvgbPVX9Ci0OJCeuFsOBfNOWYVNu+ifu5Ze/gAdMjr+ZD4EQ4wQWKesttT08eyPm6tSIyAiDc4plk/kl231KP27JHrjFvBDfzt63Llm+0FJXMCeC5pHIzpOZJDcHw9Haf+GgnKQvU+muYri1ADu3wWnIgM814SLNRo183tYWsyej5M16tAr2F7cmXtYV5hzm6BAOfGz/aX8ZltJQWAREcEQsMEAAABAUHAQ8NDggREREREREREREKAwkCBi6wAAAAAAAAAALtRQAAARWuUQ0AAAAAAbgLAAAAAAAAAwAAAQUAAAAAAAAAAAAFAA==",
+                    "transaction": "AdUJpBzaYoUXGjovLaq0lwcPUkYz6hpnnf8TnMqFB7ndBpvlXKUS36daef1oNLA+9uPyFz7Ict+aLwbiZqRpfw2AAQAGEgjN4sGT6y/WUtXMzrg0fkskbfL2z0Et9QbDxRoUuZf3C8zkkqdu2wj/frfzzqjGsUuZNvOr2nKgoUvicWAWUyUcX1rDpUCTj2LmgLIY6w/tGRE1aSs0abW7SkH6VpZd4B6xpErUJU/flj1x1dD971wYr16jFgCx5XoKLVNn+muHJHCQ1cC6jBs7FKt2QKB6hOqmFhric19fdkk/VCjzTyFHxG+pb7ZxbZkh9MFVWkrUY6XZzJxPB0ExQ33Uob69i0/4X9S46VMKmAj6Vz8WkfCcH9n1QUr6+2PQW0B3+c49iM3iwCzSsLv72E8a26cI9KV+l83fBJZm4Xnqh4RKEUaZqcPk06Q47KDkGu3vsracXHGDFNpuzaZ3W45azegsl7W2bfGlsOOYfp+JUAin+73U3A4FwDLkfc3JdPmU9pyg9YFfZQNgaIjipFqbjQVZM6p2Iz/ttgSXp1wlsNDg8r71uy7dGmOlQxPGCif/ibTCANY8Eo++NlwCQbKhCsEfoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWDeN3ESmIOs1q5+GHbh9kkATWNQEJB30fSKMTAxQZpmIWb8gfOhGmrlRLt15vHYYZJxsPJ2Vsr08eE6UctvISJh32JH1EcuBzgf+uxBoIegBSJ+2/zG6jvkuRqChVwG54DbxeqJAhfXaJLR4cTuQpjdBdFPHLL9rvelYKkzyG4H6jRcSr8g95P+KvvkW0X/gvBLYIRgIbQWub5iuLoGapIWsyej5M16tAr2F7cmXtYV5hzm6BAOfGz/aX8ZltJQWAQ8aDwwNAAALCQUEDhACDw8PDxEDDw8PCAYHCgEssAAAAAAAAAAC/+1FAAABFa5RDQAAAAABuAsAAAAAAAADAAABBQAAAAAAAAUA",
                     "blockhash": "9zp3GFAJpCL3LkizPusx3BFrxdnK47hYmZCypWvkKUT7",
                     "lastValidBlockHeight": null,
                     "sendOptions": { "encoding": "base64", "preflightCommitment": "confirmed" },
                     "accountId": "42",
-                    "orderSlots": "Ed6TuUNYuhJmhd8REbDkxTVbZnTTYYgCW3HZkLM8vpUh",
+                    "orderSlots": "5q9gC2wybCPwfLDbawFk7LdDSPgTd2YMTZ23yxBWsqd4",
                     "priceInTicks": "17901",
                     "tickArrays": [
-                        "HDnDBD3eXvDWCHDLUPu7wzb2ftMgnY7WHPGWp1bnrnUy",
-                        "CE5jxVACWhwqoPatysYXWja6DdKwbwcJFaTqJW2Yxizj",
-                        "GsxZ5HgN8PVRv6Cm7gNdVSeHGT829TKxTERyC3JLJhXS",
-                        "BG4kc6KnMcCcLpPKEzvknqicKnt2QB9CDV16NXAKXEFX",
-                        "EHZ3V2PYKgTegSdSX6A5njrzmUqfeZ7iUVtwsCPP3WjV"
+                        "BLqX6pJMD6CzTauvk1o7UfUVr1PkvAWNdMASjaSww3Rp",
+                        "6PAsZE2YbhaZX2Rtq5p175t4rkmYGYQPNE4ctvGa8CG4",
+                        "AD2Xvzfk4W3dK4ugMTYgwYokqE7AYsSXUbEdNnvRKi2R",
+                        "HXMJcsMfDeo3w26NHXddCuQwa1hhLJU15MCdpB9wFTC9",
+                        "o4hC8BMcJYEN42QiZYF4MoekHvknenrXGk9xBch4PAk"
                     ],
                     "matchingCount": 5
                 }
@@ -1781,13 +1782,13 @@
                 },
                 "parsedResponse": {
                     "signature": "rpc-signature",
-                    "transaction": "Adw2r9Z2bM8rdXTyrvvHjtr35FvS50w7Wkm2aPUH7lqqkQKgNqQyOcZPSyJtJZ2vVH5dJgMqxFAdF4kf8iN7FAOAAQAGDwjN4sGT6y/WUtXMzrg0fkskbfL2z0Et9QbDxRoUuZf3BkVXx0X37BrXNfHLR+fJDKgh/sClznrQX7EZ7C0LGmxAIDzgnEnAVFZKfuxg5qYCPheR49QBps63CkBqunIAZEH8mOChY1+9lRqaFHYkBFJveOllaiincLEKwix7/FLQpLRPm8th7Q90MHocYNsxfNSB/IkH6pF+ZteXLJEgUCeprP6oBz3wRcQrAYTR8M74Mo5A7yWEt3TgygvA3+dTCK7Y2dBkfDMgOPYvL39kyUeSp6RkTefb0fdIM6wT3yeSucGvh9ixtCWe5Dhzw0iFdmdqMN02UrUyKSP2EBtq+8jvS5y+9JfUVBAALW+dUAQW9V8nffHPFdRQp5nAMt1fRwbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpDy/xvdaKH9E+nz+GIiPtwYrLoTY0ShUHJDNmQYgyiloxh7QuDCN6tZGbNPm6GmxIyB6y0qUls/Y567J/7ufzGaN8vu1YTY9z33RtWsSUPDLgwu4bSDh8nwfR468DR+VJxk8OVMrSEWhsrRLTIEDNch0Jx7XlLl+jNDEhgJ2J4oDw9Haf+GgnKQvU+muYri1ADu3wWnIgM814SLNRo183tYWsyej5M16tAr2F7cmXtYV5hzm6BAOfGz/aX8ZltJQWAQ4QDgsMAAcDAQUIBgIKDQkJBBJhAAAAAAAAAAAAFc1bBwAAAAAA",
+                    "transaction": "Ae5iFWxnO1ziqibR/DzyngJBG3y0cvNNhmoCjND4F1kyvThS+RXzcskjk6d6GIabxJS9wm326uN5eSIZIR+LkA2AAQAFDgjN4sGT6y/WUtXMzrg0fkskbfL2z0Et9QbDxRoUuZf3EzeF8p0PZ08JP/8lE0QTL+Kc9JY/IhDmjjLB1n2G9109CbF8o+tCjvJH265BtnNUWHlN4WQUXVQuscqLHfptiUH8mOChY1+9lRqaFHYkBFJveOllaiincLEKwix7/FLQcIV5UEsFslbQgEMzKvjLNcTzocknWK1ZneIl1Xd9tLOprP6oBz3wRcQrAYTR8M74Mo5A7yWEt3TgygvA3+dTCL9z3vNLDf4ffnoc5fR2RqBss8Gjc5vPWyGxtXQ9aw4n70ucvvSX1FQQAC1vnVAEFvVfJ33xzxXUUKeZwDLdX0f1uy7dGmOlQxPGCif/ibTCANY8Eo++NlwCQbKhCsEfoAbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpDy/xvdaKH9E+nz+GIiPtwYrLoTY0ShUHJDNmQYgyilpYN43cRKYg6zWrn4YduH2SQBNY1AQkHfR9IoxMDFBmmZh32JH1EcuBzgf+uxBoIegBSJ+2/zG6jvkuRqChVwG5xk8OVMrSEWhsrRLTIEDNch0Jx7XlLl+jNDEhgJ2J4oCFrMno+TNerQK9he3Jl7WFeYc5ugQDnxs/2l/GZbSUFgEMDwwLAAgDAgUHAQYKDQkJBBNhAAAAAAAAAAD/ABXNWwcAAAAAAA==",
                     "blockhash": "9zp3GFAJpCL3LkizPusx3BFrxdnK47hYmZCypWvkKUT7",
                     "lastValidBlockHeight": null,
                     "sendOptions": { "encoding": "base64", "preflightCommitment": "confirmed" },
                     "accountId": "42",
-                    "orderSlots": "RUmrfi6Fo16WjyGueNiprfHPtZzcPtqUi11tRHAYVW3",
-                    "tickArrays": ["C5wLAN5okH6E4VAz9vubjn7w78FaBrCf2UB5JM5BaJzJ"]
+                    "orderSlots": "57GSf9XdgupcjfhrcTAWeF1VTg9bo6gMhFJDB6WR1fZJ",
+                    "tickArrays": ["8aEi1mtazJpFgN6KD3EgRroDaW8UJ5qDyubo2EexeC1G"]
                 }
             },
             {
@@ -1827,13 +1828,13 @@
                 },
                 "parsedResponse": {
                     "signature": "rpc-signature",
-                    "transaction": "Af4tWog4R6GqJ2O9TpzidSjU3rGWmWt/ZsDAT4vfWkCfhHOUQtAMg0c91lgWksghlQCdrsia7O6c+j8Qg0CM3gqAAQAGDAjN4sGT6y/WUtXMzrg0fkskbfL2z0Et9QbDxRoUuZf3JHCQ1cC6jBs7FKt2QKB6hOqmFhric19fdkk/VCjzTyG5wa+H2LG0JZ7kOHPDSIV2Z2ow3TZStTIpI/YQG2r7yMKBGxjxStrrta1/f/z85ilUTkHLfepsUeKkbgvunBC2ymcEZqUfUWrykcgKgKOJz5waxiHUG0wbvyNtBrNHgFrr7SiH+w8SUViHTXUqqPxRnfP4c5wZwoG9Le7cHa70/QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMYe0LgwjerWRmzT5uhpsSMgestKlJbP2Oeuyf+7n8xkyP6pJGlz3wSE+M16nBUGFEIGWgTP+fJ2AKlMb4DLg+NMjr+ZD4EQ4wQWKesttT08eyPm6tSIyAiDc4plk/kl231KP27JHrjFvBDfzt63Llm+0FJXMCeC5pHIzpOZJDcHw9Haf+GgnKQvU+muYri1ADu3wWnIgM814SLNRo183tYWsyej5M16tAr2F7cmXtYV5hzm6BAOfGz/aX8ZltJQWAQsNCwYABwoAAgMEAQkIBROxAAAAAAAAAAIBFa5RDQAAAAAAAA==",
+                    "transaction": "AUNjU/V/sZnXcCWLZsbNi4MLZtwEPMVoSEMicg6WSnLRjpEzk+VL9UTHHctWeekfYV8XWiFQV6hO9E0aZgmzlAWAAQAECgjN4sGT6y/WUtXMzrg0fkskbfL2z0Et9QbDxRoUuZf3JHCQ1cC6jBs7FKt2QKB6hOqmFhric19fdkk/VCjzTyFHxG+pb7ZxbZkh9MFVWkrUY6XZzJxPB0ExQ33Uob69i4jN4sAs0rC7+9hPGtunCPSlfpfN3wSWZuF56oeEShFGtbZt8aWw45h+n4lQCKf7vdTcDgXAMuR9zcl0+ZT2nKD1uy7dGmOlQxPGCif/ibTCANY8Eo++NlwCQbKhCsEfoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWDeN3ESmIOs1q5+GHbh9kkATWNQEJB30fSKMTAxQZpmIWb8gfOhGmrlRLt15vHYYZJxsPJ2Vsr08eE6UctvISJh32JH1EcuBzgf+uxBoIegBSJ+2/zG6jvkuRqChVwG5hazJ6PkzXq0CvYXtyZe1hXmHOboEA58bP9pfxmW0lBYBCQsJBgAHAAUEAgEIAxOxAAAAAAAAAAL/ARWuUQ0AAAAAAA==",
                     "blockhash": "9zp3GFAJpCL3LkizPusx3BFrxdnK47hYmZCypWvkKUT7",
                     "lastValidBlockHeight": null,
                     "sendOptions": { "encoding": "base64", "preflightCommitment": "confirmed" },
                     "accountId": "42",
-                    "orderSlots": "Ed6TuUNYuhJmhd8REbDkxTVbZnTTYYgCW3HZkLM8vpUh",
-                    "tickArrays": ["GsxZ5HgN8PVRv6Cm7gNdVSeHGT829TKxTERyC3JLJhXS"]
+                    "orderSlots": "5q9gC2wybCPwfLDbawFk7LdDSPgTd2YMTZ23yxBWsqd4",
+                    "tickArrays": ["AD2Xvzfk4W3dK4ugMTYgwYokqE7AYsSXUbEdNnvRKi2R"]
                 }
             }
         ]
