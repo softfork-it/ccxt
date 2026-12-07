@@ -86,59 +86,55 @@
                     },
                     {
                         "channel": "trades",
-                        "data": [
-                            {
-                                "mi": "1",
-                                "mt": "S",
-                                "px": "100",
-                                "side": "B",
-                                "sz": "0.2",
-                                "oid": "200",
-                                "time": 1783763617,
-                                "txId": "3WF7T6Hmyrpdo1MMUghDnv1LaVwmKuEM1duJ3VaU5fCUhSfudqtu4JCP3kCTnjqDUqBb1hcTtk5cNF4BYkCQv2mH"
-                            },
-                            {
-                                "mi": "1",
-                                "mt": "S",
-                                "px": "99",
-                                "side": "B",
-                                "sz": "0.1",
-                                "oid": "199",
-                                "time": 1783763616,
-                                "txId": "4XDCQqbJEcfSWvFSWfKLtWkRYbBPqC2LAAoVQhDscLtPwGVdxkuMSKtj32eGxntqwVZbin6i26ecF8kZDFhnaL4y"
-                            }
-                        ]
+                        "data": {
+                            "trades": [
+                                {
+                                    "mi": "1",
+                                    "mt": "S",
+                                    "px": "99",
+                                    "side": "B",
+                                    "sz": "0.1",
+                                    "oid": "199",
+                                    "time": 1783763616,
+                                    "txId": "4XDCQqbJEcfSWvFSWfKLtWkRYbBPqC2LAAoVQhDscLtPwGVdxkuMSKtj32eGxntqwVZbin6i26ecF8kZDFhnaL4y"
+                                }
+                            ]
+                        }
                     },
                     {
                         "channel": "trades",
-                        "data": [
-                            {
-                                "mi": "1",
-                                "mt": "S",
-                                "px": "100",
-                                "side": "B",
-                                "sz": "0.2",
-                                "oid": "200",
-                                "time": 1783763617,
-                                "txId": "3WF7T6Hmyrpdo1MMUghDnv1LaVwmKuEM1duJ3VaU5fCUhSfudqtu4JCP3kCTnjqDUqBb1hcTtk5cNF4BYkCQv2mH"
-                            }
-                        ],
-                        "isSnapshot": true
+                        "data": {
+                            "isSnapshot": true,
+                            "trades": [
+                                {
+                                    "mi": "1",
+                                    "mt": "S",
+                                    "px": "100",
+                                    "side": "B",
+                                    "sz": "0.2",
+                                    "oid": "200",
+                                    "time": 1783763617,
+                                    "txId": "3WF7T6Hmyrpdo1MMUghDnv1LaVwmKuEM1duJ3VaU5fCUhSfudqtu4JCP3kCTnjqDUqBb1hcTtk5cNF4BYkCQv2mH"
+                                }
+                            ]
+                        }
                     },
                     {
                         "channel": "trades",
-                        "data": [
-                            {
-                                "mi": "1",
-                                "mt": "S",
-                                "px": "101",
-                                "side": "A",
-                                "sz": "0.3",
-                                "oid": "201",
-                                "time": 1783763618,
-                                "txId": "5QMwMadnHXfxKrwRYCpgjnR1fU4C6ZrHmmhPmt8g37jLtZ4jtKVM4Lo4oRv8Mnhu39eSn57F2hyqxTKf6f66LHZU"
-                            }
-                        ]
+                        "data": {
+                            "trades": [
+                                {
+                                    "mi": "1",
+                                    "mt": "S",
+                                    "px": "101",
+                                    "side": "A",
+                                    "sz": "0.3",
+                                    "oid": "201",
+                                    "time": 1783763618,
+                                    "txId": "5QMwMadnHXfxKrwRYCpgjnR1fU4C6ZrHmmhPmt8g37jLtZ4jtKVM4Lo4oRv8Mnhu39eSn57F2hyqxTKf6f66LHZU"
+                                }
+                            ]
+                        }
                     }
                 ],
                 "sentMessages": [
